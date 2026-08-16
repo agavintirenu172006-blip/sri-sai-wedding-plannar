@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vendors - Sri Sai Wedding Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            margin: 0;
+        }
+
+        header {
+            background: #8b1e3f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #8b1e3f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #d6336c;
+        }
+
+        li {
+            background: #fff0f3;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            list-style: none;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        a {
+            color: #8b1e3f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🏪 Vendor Details</h1>
+        <p>Sri Sai Wedding Planner</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Add Vendor</h2>
+
+            <input
+                type="text"
+                id="vendorName"
+                placeholder="Vendor name"
+            >
+
+            <input
+                type="text"
+                id="vendorService"
+                placeholder="Service (Example: Catering)"
+            >
+
+            <input
+                type="tel"
+                id="vendorPhone"
+                placeholder="Phone number"
+            >
+
+            <button onclick="addVendor()">Add Vendor</button>
+        </div>
+
+        <div class="card">
+            <h2>Vendor List</h2>
+
+            <ul id="vendorList"></ul>
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script>
+        function addVendor() {
+
+    let name = document.getElementById("vendorName").value;
+    let service = document.getElementById("vendorService").value;
+    let phone = document.getElementById("vendorPhone").value;
+
+    if (name === "" || service === "" || phone === "") {
+        alert("Please enter all vendor details.");
+        return;
+    }
+
+    let vendors = JSON.parse(localStorage.getItem("vendors")) || [];
+
+    vendors.push({
+        name: name,
+        service: service,
+        phone: phone
+    });
+
+    localStorage.setItem("vendors", JSON.stringify(vendors));
+
+    document.getElementById("vendorName").value = "";
+    document.getElementById("vendorService").value = "";
+    document.getElementById("vendorPhone").value = "";
+
+    showVendors();
+}
+function showVendors() {
+
+    let vendors = JSON.parse(localStorage.getItem("vendors")) || [];
+
+    let list = document.getElementById("vendorList");
+
+    list.innerHTML = "";
+
+    vendors.forEach(function(vendor, index) {
+
+        let item = document.createElement("li");
+
+        item.innerHTML =
+            "🏪 <strong>" + vendor.name + "</strong><br>" +
+            "Service: " + vendor.service + "<br>" +
+            "📞 " + vendor.phone;
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.innerText = "🗑️ Delete";
+
+        deleteButton.onclick = function() {
+
+            vendors.splice(index, 1);
+
+            localStorage.setItem("vendors", JSON.stringify(vendors));
+
+            showVendors();
+        };
+
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+    });
+}
+
+showVendors();
+    </script>
+
+</body>
+</html>

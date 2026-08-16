@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guest List - Sri Sai Wedding Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            margin: 0;
+        }
+
+        header {
+            background: #8b1e3f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #8b1e3f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #d6336c;
+        }
+
+        li {
+            margin: 12px 0;
+            padding: 10px;
+            background: #fff0f3;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #8b1e3f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>👥 Guest List</h1>
+        <p>Sri Sai Wedding Planner</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Add Guest</h2>
+
+            <input
+                type="text"
+                id="guestName"
+                placeholder="Guest name"
+            >
+
+            <input
+                type="tel"
+                id="guestPhone"
+                placeholder="Phone number"
+            >
+
+            <button onclick="addGuest()">Add Guest</button>
+        </div>
+
+        <div class="card">
+            <h2>Guest List</h2>
+
+            <ul id="guestList"></ul>
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+   <script>
+function addGuest() {
+
+    let name = document.getElementById("guestName").value;
+    let phone = document.getElementById("guestPhone").value;
+
+    if (name === "" || phone === "") {
+        alert("Please enter guest name and phone number.");
+        return;
+    }
+
+    let guests = JSON.parse(localStorage.getItem("guests")) || [];
+
+    guests.push({
+        name: name,
+        phone: phone
+    });
+
+    localStorage.setItem("guests", JSON.stringify(guests));
+
+    document.getElementById("guestName").value = "";
+    document.getElementById("guestPhone").value = "";
+
+    showGuests();
+}
+
+function showGuests() {
+
+    let guests = JSON.parse(localStorage.getItem("guests")) || [];
+
+    let list = document.getElementById("guestList");
+
+    list.innerHTML = "";
+
+    guests.forEach(function(guest) {
+
+        let item = document.createElement("li");
+
+        item.innerText = "👤 " + guest.name + " - 📞 " + guest.phone;
+        let deleteButton = document.createElement("button");
+
+deleteButton.innerText = "🗑️ Delete";
+
+deleteButton.onclick = function(event) {
+
+    event.stopPropagation();
+
+    guests.splice(guests.indexOf(guest), 1);
+
+    localStorage.setItem("guests", JSON.stringify(guests));
+
+    showGuests();
+};
+
+item.appendChild(deleteButton);
+
+        list.appendChild(item);
+
+    });
+}
+
+showGuests();
+</script>
+</body>
+</html>

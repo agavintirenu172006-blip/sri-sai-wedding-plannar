@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact - Sri Sai Wedding Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            margin: 0;
+        }
+
+        header {
+            background: #8b1e3f;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #8b1e3f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d6336c;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8b1e3f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📞 Contact Us</h1>
+        <p>Sri Sai Wedding Planner</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Send Us a Message 💌</h2>
+
+            <label>Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter your phone number"
+            >
+
+            <label>Message</label>
+            <textarea
+                id="message"
+                placeholder="Tell us about your wedding..."
+            ></textarea>
+
+            <button onclick="sendMessage()">Send Message</button>
+
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script>
+       function sendMessage() {
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let message = document.getElementById("message").value;
+
+    if (name === "" || phone === "" || message === "") {
+        alert("Please fill all the details.");
+        return;
+    }
+
+    let messages = JSON.parse(localStorage.getItem("messages")) || [];
+
+    messages.push({
+        name: name,
+        phone: phone,
+        message: message
+    });
+
+    localStorage.setItem("messages", JSON.stringify(messages));
+
+    alert("Thank you, " + name + "! Your message has been received.");
+
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("message").value = "";
+}
+    </script>
+
+</body>
+
+</html>

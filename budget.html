@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wedding Budget</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            margin: 0;
+        }
+
+        header {
+            background: #8b1e3f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #8b1e3f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #d6336c;
+        }
+
+        #total {
+            color: #8b1e3f;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        a {
+            color: #8b1e3f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>💰 Wedding Budget Tracker</h1>
+        <p>Sri Sai Wedding Planner</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Add Expense</h2>
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Expense name"
+            >
+
+            <input
+                type="number"
+                id="expenseAmount"
+                placeholder="Amount"
+            >
+
+            <button onclick="addExpense()">Add Expense</button>
+        </div>
+
+        <div class="card">
+            <h2>Total Expenses</h2>
+
+            <p id="total">₹0</p>
+        </div>
+
+        <div class="card">
+            <h2>Expense List</h2>
+
+            <ul id="expenseList"></ul>
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+<script>
+
+function addExpense() {
+
+    let name = document.getElementById("expenseName").value;
+    let amount = Number(
+        document.getElementById("expenseAmount").value
+    );
+
+    if (name === "" || amount <= 0) {
+        alert("Please enter expense name and amount.");
+        return;
+    }
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    expenses.push({
+        name: name,
+        amount: amount
+    });
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+    showExpenses();
+}
+
+function showExpenses() {
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    let list = document.getElementById("expenseList");
+
+    list.innerHTML = "";
+
+    let total = 0;
+
+    expenses.forEach(function(expense) {
+
+        total = total + expense.amount;
+
+        let item = document.createElement("li");
+
+        item.innerText =
+            expense.name + " - ₹" + expense.amount;
+            let deleteButton = document.createElement("button");
+
+deleteButton.innerText = "🗑️ Delete";
+
+deleteButton.onclick = function() {
+
+    expenses.splice(expenses.indexOf(expense), 1);
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    showExpenses();
+};
+
+item.appendChild(deleteButton);
+
+        list.appendChild(item);
+    });
+
+    document.getElementById("total").innerText = "₹" + total;
+}
+
+showExpenses();
+
+</script>
+
+</body>
+</html>

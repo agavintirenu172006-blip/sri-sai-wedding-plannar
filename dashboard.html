@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Sri Sai Wedding Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            margin: 0;
+        }
+
+        header {
+            background: #8b1e3f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 200px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #8b1e3f;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #8b1e3f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📊 Wedding Dashboard</h1>
+        <p>Sri Sai Wedding Planner</p>
+    </header>
+
+    <div class="container">
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>💰</h2>
+                <h3>Budget</h3>
+                <p class="number">₹0</p>
+            </div>
+
+            <div class="card">
+                <h2>👥</h2>
+                <h3>Guests</h3>
+                <p class="number" id="guestscount">0</p>
+            </div>
+
+            <div class="card">
+                <h2>✅</h2>
+                <h3>Tasks</h3>
+                <p class="number">0</p>
+            </div>
+
+            <div class="card">
+                <h2>🏪</h2>
+                <h3>Vendors</h3>
+                <p class="number">0</p>
+            </div>
+
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+<script>
+
+    // Total Expenses
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    let totalExpense = 0;
+
+    expenses.forEach(function(expense) {
+        totalExpense += Number(expense.amount);
+    });
+
+    document.querySelector(".card:nth-child(1) .number").innerText =
+        "₹" + totalExpense;
+
+
+    // Total Guests
+    let guests = JSON.parse(localStorage.getItem("guests")) || [];
+
+    document.querySelector(".card:nth-child(2) .number").innerText =
+        guests.length;
+
+
+    // Total Tasks
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    document.querySelector(".card:nth-child(3) .number").innerText =
+        tasks.length;
+
+
+    // Total Vendors
+    let vendors = JSON.parse(localStorage.getItem("vendors")) || [];
+
+    document.querySelector(".card:nth-child(4) .number").innerText =
+        vendors.length;
+
+</script>
+</body>
+</html>

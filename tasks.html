@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Checklist - Sri Sai Wedding Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            margin: 0;
+        }
+
+        header {
+            background: #8b1e3f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #8b1e3f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #d6336c;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background: #fff0f3;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        li button {
+            margin-left: 10px;
+            padding: 6px 10px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8b1e3f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>✅ Wedding Task Checklist</h1>
+        <p>Sri Sai Wedding Planner</p>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Add Wedding Task</h2>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Example: Book photographer">
+                <button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+<a href="index.html">← Back to Home</a>
+                <script>
+
+function addTask() {
+
+    let task = document.getElementById("taskInput").value;
+
+    if (task === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    tasks.push({
+        text: task,
+        completed: false
+    });
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    document.getElementById("taskInput").value = "";
+
+    showTasks();
+}
+function showTasks() {
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    let list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    tasks.forEach(function(task, index) {
+
+        let item = document.createElement("li");
+
+        item.innerText = "✅ " + task.text;
+
+        if (task.completed) {
+            item.classList.add("completed");
+        }
+
+        item.onclick = function() {
+
+            task.completed = !task.completed;
+
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+
+            item.classList.toggle("completed", task.completed);
+        };
+
+        let deleteButton = document.createElement("button");
+
+        deleteButton.innerText = "🗑️ Delete";
+
+        deleteButton.onclick = function(event) {
+
+            event.stopPropagation();
+
+            tasks.splice(index, 1);
+
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+
+            showTasks();
+        };
+
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+
+    });
+}
+
+showTasks();
+
+</script>
+        </body>
+        </html>
